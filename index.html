@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinTalk Pro — 面试训练系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== INTRO SCREEN ===== -->
+<div id="intro" class="screen active">
+  <div class="intro-hero">
+    <div class="logo">FinTalk Pro</div>
+    <div class="tagline">面试训练系统 · 角色扮演 · 实时语音分析 · 虚拟观众反馈 · 13种场景</div>
+
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="switchCat('finance',this)">💹 金融求职</button>
+      <button class="cat-tab" onclick="switchCat('bank',this)">🏛️ 银行 · 保险</button>
+      <button class="cat-tab" onclick="switchCat('exam',this)">📚 考研 · 考公</button>
+      <button class="cat-tab" onclick="switchCat('student',this)">🎓 在校实习</button>
+    </div>
+
+    <!-- 金融求职 -->
+    <div class="cat-group" id="cat-finance">
+      <div class="mode-card" data-mode="ib" onclick="selectMode(this)">
+        <span class="mode-badge badge-hard">高难</span>
+        <span class="mode-avatar">🏦</span>
+        <div class="mode-name">投行 MD 终面</div>
+        <div class="mode-desc">模拟顶级投行 Managing Director，考察金融建模与逻辑表达</div>
+      </div>
+      <div class="mode-card" data-mode="quant" onclick="selectMode(this)">
+        <span class="mode-badge badge-hard">高难</span>
+        <span class="mode-avatar">📊</span>
+        <div class="mode-name">量化对冲基金</div>
+        <div class="mode-desc">量化研究员面试，聚焦衍生品定价、统计套利与编程能力</div>
+      </div>
+      <div class="mode-card" data-mode="risk" onclick="selectMode(this)">
+        <span class="mode-badge badge-medium">中等</span>
+        <span class="mode-avatar">🛡️</span>
+        <div class="mode-name">风险管理岗</div>
+        <div class="mode-desc">VaR / CVaR、压力测试，巴塞尔协议等风控专业问答</div>
+      </div>
+      <div class="mode-card" data-mode="consult" onclick="selectMode(this)">
+        <span class="mode-badge badge-medium">中等</span>
+        <span class="mode-avatar">💼</span>
+        <div class="mode-name">咨询公司 Case</div>
+        <div class="mode-desc">结构化思维与商业案例，MECE 框架拆解金融行业问题</div>
+      </div>
+      <div class="mode-card" data-mode="campus" onclick="selectMode(this)">
+        <span class="mode-badge badge-easy">入门</span>
+        <span class="mode-avatar">🎓</span>
+        <div class="mode-name">校招 HR 面</div>
+        <div class="mode-desc">自我介绍、职业规划、项目经历，缓解紧张的入门练习</div>
+      </div>
+    </div>
+
+    <!-- 银行·保险 -->
+    <div class="cat-group hidden" id="cat-bank">
+      <div class="cat-section-label">🏛️ 银行系列</div>
+      <div class="mode-card" data-mode="bank_corp" onclick="selectMode(this)">
+        <span class="mode-badge badge-medium">中等</span>
+        <span class="mode-avatar">🏛️</span>
+        <div class="mode-name">银行 对公业务</div>
+        <div class="mode-desc">国有大行/股份行对公客户经理，信贷审批、信用分析、反洗钱</div>
+      </div>
+      <div class="mode-card" data-mode="bank_retail" onclick="selectMode(this)">
+        <span class="mode-badge badge-easy">入门</span>
+        <span class="mode-avatar">🏪</span>
+        <div class="mode-name">银行 零售/理财</div>
+        <div class="mode-desc">招商/平安银行理财经理，KYC、产品推荐与客户沟通能力</div>
+      </div>
+      <div class="mode-card" data-mode="bank_tech" onclick="selectMode(this)">
+        <span class="mode-badge badge-hard">高难</span>
+        <span class="mode-avatar">💻</span>
+        <div class="mode-name">银行 金融科技岗</div>
+        <div class="mode-desc">数据分析/风控建模，Python·SQL·机器学习应用于金融场景</div>
+      </div>
+      <div class="mode-card" data-mode="bank_manager" onclick="selectMode(this)">
+        <span class="mode-badge badge-easy">入门</span>
+        <span class="mode-avatar">🤝</span>
+        <div class="mode-name">银行 客户经理</div>
+        <div class="mode-desc">网点客户维护与拓展、产品交叉销售、KPI管理与合规红线</div>
+      </div>
+      <div class="cat-section-label">🛡️ 保险系列</div>
+      <div class="mode-card" data-mode="insurance_act" onclick="selectMode(this)">
+        <span class="mode-badge badge-hard">高难</span>
+        <span class="mode-avatar">📐</span>
+        <div class="mode-name">保险 精算岗</div>
+        <div class="mode-desc">寿险/财险精算师，定价原理、准备金、偿二代监管框架</div>
+      </div>
+      <div class="mode-card" data-mode="insurance_inv" onclick="selectMode(this)">
+        <span class="mode-badge badge-medium">中等</span>
+        <span class="mode-avatar">📈</span>
+        <div class="mode-name">保险 资管投资岗</div>
+        <div class="mode-desc">保险资金运用、ALM资负匹配、低利率环境资产配置策略</div>
+      </div>
+      <div class="mode-card" data-mode="insurance_surveyor" onclick="selectMode(this)">
+        <span class="mode-badge badge-easy">入门</span>
+        <span class="mode-avatar">🔍</span>
+        <div class="mode-name">保险 查勘员</div>
+        <div class="mode-desc">事故现场查勘流程、损失评估、骗保识别与查勘报告撰写</div>
+      </div>
+    </div>
+
+    <!-- 考研·考公 -->
+    <div class="cat-group hidden" id="cat-exam">
+      <div class="cat-section-label">🎓 考研复试</div>
+      <div class="mode-card" data-mode="postgrad_fin" onclick="selectMode(this)">
+        <span class="mode-badge badge-medium">中等</span>
+        <span class="mode-avatar">🔬</span>
+        <div class="mode-name">考研复试 · 金融工程</div>
+        <div class="mode-desc">模拟硕士导师问答：研究动机、专业理论、随机过程、论文规划</div>
+      </div>
+      <div class="mode-card" data-mode="postgrad_fin2" onclick="selectMode(this)">
+        <span class="mode-badge badge-easy">入门</span>
+        <span class="mode-avatar">📖</span>
+        <div class="mode-name">考研复试 · 综合素质</div>
+        <div class="mode-desc">时事热点、英文自我介绍、学习规划、跨专业动机陈述</div>
+      </div>
+      <div class="cat-section-label">🏛️ 考公结构化面试</div>
+      <div class="mode-card" data-mode="civil_fin" onclick="selectMode(this)">
+        <span class="mode-badge badge-medium">中等</span>
+        <span class="mode-avatar">🏛️</span>
+        <div class="mode-name">金融监管类 · 国考</div>
+        <div class="mode-desc">银保监/证监/央行，情景模拟、综合分析、人际关系处理</div>
+      </div>
+      <div class="mode-card" data-mode="civil_general" onclick="selectMode(this)">
+        <span class="mode-badge badge-easy">通用</span>
+        <span class="mode-avatar">📋</span>
+        <div class="mode-name">通用结构化面试</div>
+        <div class="mode-desc">经典STAR题型：为什么报考、压力应对、团队协作、廉洁自律</div>
+      </div>
+      <div class="cat-section-label">🌍 英语学术面试</div>
+      <div class="mode-card" data-mode="postgrad_eng" onclick="selectMode(this)">
+        <span class="mode-badge badge-medium">English</span>
+        <span class="mode-avatar">🌍</span>
+        <div class="mode-name">研究生英语面试</div>
+        <div class="mode-desc">全英文学术问答：自我介绍、研究兴趣、项目经历、学术规划，自动切换英语TTS</div>
+      </div>
+    </div>
+
+    <!-- 在校实习 & 创新班 -->
+    <div class="cat-group hidden" id="cat-student">
+      <div class="cat-section-label">🌱 低年级起步</div>
+      <div class="mode-card" data-mode="intern_y1" onclick="selectMode(this)">
+        <span class="mode-badge badge-easy">大一</span>
+        <span class="mode-avatar">🌱</span>
+        <div class="mode-name">社团 / 学生组织面试</div>
+        <div class="mode-desc">加入学生会/金融社团，规划大学四年、展示团队协作与学习动机</div>
+      </div>
+      <div class="mode-card" data-mode="intern_y2" onclick="selectMode(this)">
+        <span class="mode-badge badge-easy">大二</span>
+        <span class="mode-avatar">📋</span>
+        <div class="mode-name">金融机构入门实习</div>
+        <div class="mode-desc">银行/券商运营类实习，考察基础金融知识、工具能力与职业心态</div>
+      </div>
+      <div class="cat-section-label">🚀 高年级竞争</div>
+      <div class="mode-card" data-mode="intern_y3" onclick="selectMode(this)">
+        <span class="mode-badge badge-hard">大三</span>
+        <span class="mode-avatar">🚀</span>
+        <div class="mode-name">暑期竞争性实习（投行 / 基金）</div>
+        <div class="mode-desc">中金/高盛/顶级基金暑期实习，Resume Walk / DCF / 股票投资逻辑</div>
+      </div>
+      <div class="cat-section-label">💡 特色项目</div>
+      <div class="mode-card" data-mode="micro_finance" onclick="selectMode(this)">
+        <span class="mode-badge badge-medium">创新班</span>
+        <span class="mode-avatar">💡</span>
+        <div class="mode-name">小微金融创新班面试</div>
+        <div class="mode-desc">普惠金融/小微融资难/数字科技赋能，考察研究潜力与创新思维</div>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <div style="font-size:.82rem;color:var(--muted);">识别语言：</div>
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('zh-CN',this)">标准普通话</button>
+        <button class="lang-btn" onclick="setLang('en-US',this)">English</button>
+      </div>
+    </div>
+
+    <button class="start-btn" id="startBtn" onclick="startInterview()" disabled>请先选择面试模式</button>
+
+    <div class="tips-bar" style="margin-top:16px;">
+      <span>提示：</span>本系统使用浏览器原生语音识别，请在 Chrome / Edge 中打开并允许麦克风权限。无需联网 API。
+    </div>
+  </div>
+</div>
+
+<!-- ===== INTERVIEW SCREEN ===== -->
+<div id="interview" class="screen">
+  <div class="interview-header">
+    <button class="back-btn" onclick="showModal()">← 退出</button>
+    <div class="header-title" id="headerTitle">面试进行中</div>
+    <div class="q-counter" id="qCounter">问题 1 / 5</div>
+    <div class="timer-display" id="timerDisplay">00:00</div>
+  </div>
+
+  <div class="interview-body">
+    <!-- LEFT: Interviewer -->
+    <div class="panel-left">
+      <div class="interviewer-card">
+        <div id="ivPanelRow" style="display:none"><div class="judge-row" id="judgeRow"></div></div>
+        <div id="ivSingleAv"><div class="iv-avatar-human-wrap" onclick="toggleTTS()" style="cursor:pointer" title="点击朗读题目"><div class="iv-avatar-human" id="ivAvatarHuman"></div></div></div>
+        <div class="iv-name" id="ivName">面试官</div>
+        <div class="iv-title" id="ivTitle">高级总监</div>
+        <div class="iv-mood">
+          <span style="font-size:.7rem;">😐</span>
+          <div class="mood-bar"><div class="mood-fill" id="moodFill" style="width:50%"></div></div>
+          <span style="font-size:.7rem;">😊</span>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="q-label">当前问题</div>
+        <div class="q-text" id="questionText">正在加载题目...</div>
+        <button class="tts-btn-d" id="ttsBtn" onclick="toggleTTS()">🔊 朗读题目</button>
+      </div>
+      <button class="next-q-btn" onclick="nextQuestion()">换一道题 →</button>
+
+      <div class="outline-box">
+        <div class="outline-title">
+          <span>📋 答题提纲</span>
+          <span style="font-size:.65rem;color:var(--muted);font-weight:400">点击标记完成</span>
+        </div>
+        <div id="outlineList"></div>
+      </div>
+    </div>
+
+    <!-- CENTER: Transcript -->
+    <div class="panel-center">
+      <div class="transcript-area">
+        <div class="transcript-label">
+          <div class="rec-dot" id="recDot"></div>
+          <span id="recLabel">实时转录</span>
+        </div>
+        <div class="transcript-text" id="transcriptText">
+          <span class="placeholder-hint">点击麦克风按钮开始发言，你的语音将实时转为文字...</span>
+        </div>
+      </div>
+
+      <div class="audience-ticker" id="audienceTicker">
+        <span style="font-size:.75rem;color:var(--muted);">👥 虚拟观众动态</span>
+      </div>
+
+      <div class="control-bar">
+        <button class="mic-btn" id="micBtn" onclick="toggleRecording()" title="开始/停止录音">🎤</button>
+        <button class="clear-btn" onclick="clearTranscript()">清空</button>
+        <button class="hint-btn" onclick="showHint()">💡 缓解紧张</button>
+        <button class="finish-btn" onclick="finishInterview()">完成答题 →</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Stats -->
+    <div class="panel-right">
+      <div class="stat-card">
+        <div class="stat-label">语速</div>
+        <div class="stat-value" id="wpmValue"><span class="wpm-ok">—</span><span class="stat-unit">词/分</span></div>
+        <div class="stat-bar"><div class="stat-fill" id="wpmBar" style="width:0%;background:var(--gold)"></div></div>
+        <div class="pause-info" id="wpmTip">理想语速：120–180词/分</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">填充词 (嗯/那个...)</div>
+        <div class="stat-value filler-count" id="fillerCount">0 <span class="stat-unit">次</span></div>
+        <div id="fillerList" style="font-size:.72rem;color:var(--muted);margin-top:4px;"></div>
+      </div>
+
+      <div class="stat-card nervousness-meter">
+        <div class="nerv-label">流畅度评分</div>
+        <div class="nerv-ring">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle class="nerv-track" cx="36" cy="36" r="30"/>
+            <circle class="nerv-fill" id="nervFill" cx="36" cy="36" r="30"/>
+          </svg>
+          <div class="nerv-value" id="nervValue">—</div>
+        </div>
+        <div class="nerv-status" id="nervStatus">等待发言中</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="audience-label">虚拟观众 (8人)</div>
+        <div class="audience-grid" id="audienceGrid"></div>
+      </div>
+
+      <div class="tip-box" id="tipBox">
+        💡 <strong>放松技巧：</strong>发言前深呼吸3次，用"首先…其次…最后"开头，给自己一个逻辑骨架。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESULTS SCREEN ===== -->
+<div id="results" class="screen">
+  <div class="results-card">
+    <div class="results-title" id="resultTitle">🎉 面试完成！</div>
+    <div class="results-sub" id="resultSub">以下是你本次的表现分析</div>
+
+    <div class="scores-grid">
+      <div class="score-item">
+        <div class="score-num" id="scoreWpm" style="color:var(--green)">—</div>
+        <div class="score-lbl">平均语速 词/分</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num" id="scoreFiller" style="color:var(--red)">—</div>
+        <div class="score-lbl">填充词次数</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num" id="scoreTotal" style="color:var(--gold)">—</div>
+        <div class="score-lbl">综合评分 / 100</div>
+      </div>
+    </div>
+
+    <div class="feedback-list" id="feedbackList"></div>
+
+    <div style="font-size:.75rem;color:var(--muted);margin-bottom:6px;">你的发言原文：</div>
+    <div class="transcript-review" id="transcriptReview">（暂无记录）</div>
+
+    <div class="results-actions">
+      <button class="retry-btn" onclick="retryInterview()">🔄 再来一次</button>
+      <button class="home-btn" onclick="goHome()">← 返回主页</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXIT MODAL ===== -->
+<div class="modal-overlay" id="exitModal">
+  <div class="modal">
+    <h3>⚠️ 确认退出面试？</h3>
+    <p>退出后当前答题记录将丢失，确定要结束这场面试吗？</p>
+    <div class="modal-btns">
+      <button class="modal-confirm" onclick="confirmExit()">确认退出</button>
+      <button class="modal-cancel" onclick="closeModal()">继续面试</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
